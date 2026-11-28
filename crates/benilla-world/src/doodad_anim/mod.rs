@@ -712,6 +712,7 @@ mod tests {
             arm_nodes: None,
             upper_node: None,
             frequency: 0,
+            variation_next: None,
             replay: (0, 0),
             poses_bones: true,
         }
@@ -909,6 +910,7 @@ mod tests {
         a.clips[0].duration = 1.333;
         a.clips[1].frequency = 1638;
         a.clips[1].duration = 1.300;
+        ModelAnimations::link_variations_in_order(&mut a.clips);
         a
     }
 
@@ -1356,9 +1358,10 @@ mod tests {
             far: 5000.0,
             ..default()
         });
-        let frustum = bevy::camera::primitives::Frustum::from_clip_from_world(
-            &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
-        );
+        let frustum =
+            bevy::camera::primitives::Frustum(bevy::shape::ViewFrustum::from_clip_from_world(
+                &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
+            ));
         app.world_mut().spawn((
             crate::view::WorldCamera,
             GlobalTransform::from(seat),
@@ -1433,9 +1436,10 @@ mod tests {
             far: 5000.0,
             ..default()
         });
-        let frustum = bevy::camera::primitives::Frustum::from_clip_from_world(
-            &(projection.get_clip_from_view() * GlobalTransform::from(far).affine().inverse()),
-        );
+        let frustum =
+            bevy::camera::primitives::Frustum(bevy::shape::ViewFrustum::from_clip_from_world(
+                &(projection.get_clip_from_view() * GlobalTransform::from(far).affine().inverse()),
+            ));
         let cam = app
             .world_mut()
             .spawn((
@@ -1487,14 +1491,15 @@ mod tests {
 
         // The snap: the seat writes the local next to the host, facing it; the global stays stale.
         let near = Transform::from_xyz(0.0, 0.0, 10.0).looking_at(Vec3::ZERO, Vec3::Y);
-        let near_frustum = bevy::camera::primitives::Frustum::from_clip_from_world(
-            &(bevy::camera::Projection::from(bevy::camera::PerspectiveProjection {
-                far: 5000.0,
-                ..default()
-            })
-            .get_clip_from_view()
-                * GlobalTransform::from(near).affine().inverse()),
-        );
+        let near_frustum =
+            bevy::camera::primitives::Frustum(bevy::shape::ViewFrustum::from_clip_from_world(
+                &(bevy::camera::Projection::from(bevy::camera::PerspectiveProjection {
+                    far: 5000.0,
+                    ..default()
+                })
+                .get_clip_from_view()
+                    * GlobalTransform::from(near).affine().inverse()),
+            ));
         {
             let mut e = app.world_mut().entity_mut(cam);
             *e.get_mut::<Transform>().unwrap() = near;
@@ -1528,9 +1533,10 @@ mod tests {
             far: 5000.0,
             ..default()
         });
-        let frustum = bevy::camera::primitives::Frustum::from_clip_from_world(
-            &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
-        );
+        let frustum =
+            bevy::camera::primitives::Frustum(bevy::shape::ViewFrustum::from_clip_from_world(
+                &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
+            ));
         app.world_mut().spawn((
             crate::view::WorldCamera,
             GlobalTransform::from(seat),
@@ -1589,9 +1595,10 @@ mod tests {
             far: 5000.0,
             ..default()
         });
-        let frustum = bevy::camera::primitives::Frustum::from_clip_from_world(
-            &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
-        );
+        let frustum =
+            bevy::camera::primitives::Frustum(bevy::shape::ViewFrustum::from_clip_from_world(
+                &(projection.get_clip_from_view() * GlobalTransform::from(seat).affine().inverse()),
+            ));
         app.world_mut().spawn((
             crate::view::WorldCamera,
             GlobalTransform::from(seat),

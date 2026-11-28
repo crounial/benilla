@@ -2670,7 +2670,7 @@ mod tests {
             images.add(Image::new_target_texture(
                 64,
                 64,
-                bevy::render::render_resource::TextureFormat::bevy_default(),
+                bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
                 None,
             ))
         };
@@ -2904,6 +2904,7 @@ mod tests {
                 arm_nodes: None,
                 upper_node: None,
                 frequency: 0,
+                variation_next: None,
                 replay: (0, 0),
                 poses_bones: true,
             }],

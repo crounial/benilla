@@ -543,6 +543,13 @@ pub(crate) const REGISTERED: &[Registered] = &[
     // origin to `surface + 2/9`. Ours: `benilla_world::collision::camera_filter` and
     // `player::camera_water`.
     same("cameraWaterCollision", "1"),
+    // The swim levelling's switch and its two band gates (`0x50be03`, `0x50be26`, `0x50be49`):
+    // `0x50e8d0` levels a swimmer's pitch in the surface band while `cameraSubmergePitch` is above
+    // 0 and in the submerged band while `cameraSurfacePitch` is below 0. Ours:
+    // `player::swim::level_swim_pitch`.
+    same("cameraDive", "1"),
+    same("cameraSurfacePitch", "0.0").checked(benilla_ui::script::check_camera_pitch),
+    same("cameraSubmergePitch", "18.0").checked(benilla_ui::script::check_camera_pitch),
     // `cameraTerrainTilt` `[0xbe0fd4]` "0" (`0x50bcfd`), Follow Terrain: probe and staircase
     // `0x50d900`, arm `0x50dbc0`; ours is `player::camera_dynamics::TerrainTilt`.
     same("cameraTerrainTilt", "0"),
@@ -787,7 +794,7 @@ pub(crate) const REGISTERED: &[Registered] = &[
     // device whose caps field `[0x58a230()+0x98]` is above -1, setting bits 28 and 27 of the render
     // flags `[0xc7b2a4]`, which gate the shader negotiation `0x6941f0` for terrain, water and
     // models; `pixelShaders` also gates the FFX pass (`0x6cd8b6`). No effect here: benilla always
-    // draws the shader leg (`liquid.wgsl` records it), and the stock Okay carries this box into
+    // draws the shader leg (`liquid.wesl` records it), and the stock Okay carries this box into
     // `ffx`, which is wired.
     overridden(
         "pixelShaders",

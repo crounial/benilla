@@ -432,6 +432,19 @@ pub(crate) struct GameObjects {
 }
 
 impl GameObjects {
+    /// Whether this display's model is a map object (`.wmo`), `None` for a display with no path.
+    pub(crate) fn is_wmo(&self, display_id: u32) -> Option<bool> {
+        self.catalog
+            .model_path(display_id)
+            .map(|p| p.to_ascii_lowercase().ends_with(".wmo"))
+    }
+
+    /// A catalog and model cache of exactly these, for tests.
+    #[cfg(test)]
+    pub(crate) fn for_test(catalog: GameObjectCatalog, models: HashMap<u32, DisplayModel>) -> Self {
+        Self { catalog, models }
+    }
+
     /// The point test of a transport with this display once its model has loaded, the world
     /// entity's answer (`0x670a70`): a map object's convex volume, a doodad's file box; `None`
     /// while the model is unloaded, which holds no rider.
@@ -1304,9 +1317,9 @@ fn apply_unit_mat_alpha(
         if anim.current <= 0.0 {
             culled += 1;
         }
-        let bits = benilla_world::mesh_tag::with_alpha(tag.0, anim.current);
-        if tag.0 != bits {
-            tag.0 = bits;
+        let bits = benilla_world::mesh_tag::with_alpha(tag.value, anim.current);
+        if tag.value != bits {
+            tag.value = bits;
         }
     }
     // Logged once, the first frame a unit batch reaches the `A <= 0` cull; the debug panel's
