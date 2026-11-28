@@ -5,9 +5,8 @@ does that upstream does not. It is the current set, read by people and by agents
 before they change behaviour. Git holds the history. A modification adds, edits, or
 removes its row in the same change.
 
-The pin is `upstream/main` at `e2bad3c4` (A self-flagged create of a new guid becomes our
-player). When this tree takes new upstream commits, update the pin. Leave out any commit that
-is already on `upstream/main`.
+The pin is `upstream/main` at `f4106933` (Move to Bevy 0.20 and wgpu 30). When this tree takes
+new upstream commits, update the pin. Leave out any commit that is already on `upstream/main`.
 
 A row states what 1.12.1 does, what upstream does when that differs, what this fork
 does, and the file that holds the departure. Name a companion that lives outside

@@ -25,10 +25,11 @@ fn turning_model() -> benilla_assets::ModelAnimations {
         arm_nodes: None,
         upper_node: None,
         frequency,
+        variation_next: None,
         replay: (0, 0),
         poses_bones: true,
     };
-    benilla_assets::ModelAnimations {
+    let mut anims = benilla_assets::ModelAnimations {
         graph: Handle::default(),
         clips: vec![
             clip(ANIM_STAND, 1, 0.5, 1), // the head, all but unreachable by the roll
@@ -42,7 +43,9 @@ fn turning_model() -> benilla_assets::ModelAnimations {
         global_bones: Vec::new(),
         first_seq: None,
         pose: Default::default(),
-    }
+    };
+    benilla_assets::ModelAnimations::link_variations_in_order(&mut anims.clips);
+    anims
 }
 
 fn node(n: usize) -> AnimationNodeIndex {
@@ -674,7 +677,7 @@ impl Harness {
         });
         script.run(lua).unwrap();
         let mut app = App::new();
-        app.insert_non_send_resource(script)
+        app.insert_non_send(script)
             .init_resource::<PaneBooths>()
             .init_resource::<PaneRequests>()
             .init_resource::<PaneDisplays>()
@@ -729,7 +732,7 @@ impl Harness {
     }
 
     fn script(&mut self) -> Mut<'_, UiScript> {
-        self.app.world_mut().non_send_resource_mut::<UiScript>()
+        self.app.world_mut().non_send_mut::<UiScript>()
     }
 
     fn run(&mut self, lua: &str) {
@@ -762,7 +765,7 @@ impl Harness {
             .resource_mut::<UiQuads>()
             .overlays
             .clear();
-        let script = self.app.world().non_send_resource::<UiScript>();
+        let script = self.app.world().non_send::<UiScript>();
         let (session, panes) = (script.session(), script.character_panes());
         let units = self.units;
         let mut requests = self.app.world_mut().resource_mut::<PaneRequests>();
